@@ -5,7 +5,7 @@ Brief: [brief.md](brief.md). Status: built, waiting for the in-game check
 `Krowi_Brokers_Time.lua`, `CLAUDE.md`, `docs/sdlc-playbook.md` (new), `_Packaging/Changelog.md`
 
 ## Order of work
-The fix was built in the review of 2026-12-23; the test came after it. A departure from test first, made good by running the test against `main` without the fix. 
+The fix was built in the review of 2026-12-23; the test came after it. A departure from test first, made good by running the test against `main` without the fix.
 
 ## Risks
 The fix leaves something out that should show or open: the unchanged cases in `repro.lua` cover that.
@@ -20,3 +20,4 @@ None
 ## Review findings
 | Finding | Fixed in | Lesson |
 |---|---|---|
+| None from `/code-review` (medium, 2026-12-23) | - | none: nothing found |
