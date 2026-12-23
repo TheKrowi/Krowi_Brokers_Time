@@ -102,6 +102,10 @@ local function OnClick(self, button)
 		end
 
 		if not IsShiftKeyDown() then
+			if InCombatLockdown() then -- The game blocks an addon from opening or closing its panels in combat
+				UIErrorsFrame:AddMessage(ERR_NOT_IN_COMBAT, 1, 0.1, 0.1)
+				return
+			end
 			ToggleCalendar()
 			return
 		end
