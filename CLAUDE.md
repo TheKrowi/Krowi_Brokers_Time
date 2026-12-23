@@ -7,10 +7,10 @@ There is no build, lint or test step: the game is the test harness. The `krowi` 
 ## Clients and loading
 
 - One TOC, `Krowi_Brokers_Time.toc`, for every client: `## Interface: 120000, 110207, 50503, 20505, 11508` (Retail 12.0 and 11.2.7, Mists Classic, TBC Anniversary, Classic Era).
-- The client differences are handled at runtime in `OnClick` (`Krowi_Brokers_Time.lua:89-113`): `ToggleTimeManager()` on Retail (`addon.Util.IsMainline`), `TimeManager_Toggle()` elsewhere, and the calendar only where `Calendar_LoadUI` exists. In wow-ui-source that is Retail and the Wrath, Cata and Mists UIParent, not Vanilla or TBC, so on Era and Anniversary a left-click opens the Time Manager, and the tooltip hints follow (`Tooltip.lua:103-108`).
+- The client differences are handled at runtime in `OnClick` (`Krowi_Brokers_Time.lua:89-117`): `ToggleTimeManager()` on Retail (`addon.Util.IsMainline`), `TimeManager_Toggle()` elsewhere, and the calendar only where `Calendar_LoadUI` exists. In wow-ui-source that is Retail and the Wrath, Cata and Mists UIParent, not Vanilla or TBC, so on Era and Anniversary a left-click opens the Time Manager, and the tooltip hints follow (`Tooltip.lua:103-108`).
 - `## SavedVariables: KrowiBTI_Options, KrowiBTI_SavedData` (account-wide) with `## LoadSavedVariablesFirst: 1`, so the saved values exist when the code runs: `Krowi_Brokers_Time.lua:3-14` merges `defaultOptions` (`TimeFormat`, `TimeMode`, `ShowSeconds`) into `KrowiBTI_Options` key by key at file scope. A new option is a new default there; a new saved variable must be added to the TOC line or it is lost on logout. There are no migrations.
 - Load order is the TOC: `Libs\Files.xml` (Krowi_Util, the bundled CallbackHandler-1.0 and LibDataBroker-1.1, Krowi_Menu, Krowi_Brokers, then `Libs.lua`), `Localization\Files.xml` (`enUS.lua`, `deDE.lua`, `ruRU.lua`, `Shared.lua`), `Tooltip.lua`, `Menu.lua`, `Krowi_Brokers_Time.lua`. A file only sees what earlier files defined, and a new `.lua` must be listed in the TOC or a `Files.xml`.
-- There is no `ADDON_LOADED` handler: the main file does everything at load (`Krowi_Brokers_Time.lua:145-155`). `addon.Broker:InitBroker(...)` calls `addon.Menu.Init()` and `addon.Tooltip.Init()` (an empty stub, required because `addon.Tooltip` exists) and creates the LDB object as `addon.LDB`; then `PLAYER_ENTERING_WORLD` is registered, and its first firing starts a 1 s `C_Timer.NewTicker` that calls `addon.LDB:Update()`.
+- There is no `ADDON_LOADED` handler: the main file does everything at load (`Krowi_Brokers_Time.lua:149-159`). `addon.Broker:InitBroker(...)` calls `addon.Menu.Init()` and `addon.Tooltip.Init()` (an empty stub, required because `addon.Tooltip` exists) and creates the LDB object as `addon.LDB`; then `PLAYER_ENTERING_WORLD` is registered, and its first firing starts a 1 s `C_Timer.NewTicker` that calls `addon.LDB:Update()`.
 
 ## Libraries
 
@@ -23,7 +23,7 @@ There is no build, lint or test step: the game is the test harness. The `krowi` 
 - `Krowi_Brokers_Time.lua`: defaults and the broker text (`addon.GetDisplayText()`). Server time comes from `GetGameTime()`, local time from `date()`. `GetGameTime` has no seconds, so both use the local clock's seconds (`Krowi_Brokers_Time.lua:42`). The 12-hour form writes `am`/`pm` in lowercase.
 - `Tooltip.lua`: local and server time, `C_DateAndTime.GetSecondsUntilDailyReset()` and `GetSecondsUntilWeeklyReset()` (present on all four clients) and click hints. It has its own copy of the time conversion, with `AM`/`PM` in capitals, and is drawn once on `OnEnter`, not refreshed while hovered.
 - `Menu.lua`: the right-click menu (Format, Display Mode, Show Seconds), built with `addon.MenuBuilder`; its radios and checkbox write straight into `KrowiBTI_Options`, and `addon.Menu.RefreshBroker()` updates the text.
-- Clicks: left opens the calendar, Shift+left the Time Manager (a plain left-click where there is no calendar), right the menu.
+- Clicks: left opens the calendar (in combat the game's "You can't do that while in combat" message, since the game blocks the calendar then), Shift+left the Time Manager (a plain left-click where there is no calendar), right the menu.
 
 ## Taint-sensitive areas
 
@@ -56,7 +56,6 @@ Match the file you are editing:
 
 ## Known debt (verified 2026-10-17)
 
-- On Retail and Mists, a left-click in combat does nothing and the first one per session prints "Interface action failed because of an AddOn.": `ToggleCalendar()` (`Krowi_Brokers_Time.lua:105`) ends in `ShowUIPanel(CalendarFrame)`, which refuses an insecure caller in combat. Return early on `InCombatLockdown()` or fall back to the Time Manager. Era and Anniversary have no calendar and are not affected.
 - The TOC's Interface numbers trail the clients (12.1.5, 5.5.4, 2.5.6 and 1.15.9 in wow-ui-source), and 110207 is a Retail version that no longer exists (`Krowi_Brokers_Time.toc:1`).
 - The TOC claims TBC Anniversary (20505), but `.vscode/settings.json` has no `_anniversary_` node and the addon is not installed in that client.
 - `Tooltip.lua:26-68` duplicates the time conversion of `Krowi_Brokers_Time.lua:18-68`, with `AM`/`PM` where the broker text has `am`/`pm`.

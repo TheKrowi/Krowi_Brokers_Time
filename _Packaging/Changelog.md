@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 4.1
+### Fixed
+- Clicking the clock in combat says that the calendar cannot be opened then, instead of an "Interface action failed because of an AddOn" message
+
 ## 4.0 - 2026-01-14
 ### Added
 - Support for WoW 12.0.0 (Midnight)
