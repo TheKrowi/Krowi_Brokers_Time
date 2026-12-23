@@ -1,6 +1,6 @@
 # Brief: A click on the clock in combat says why the calendar does not open
 Asked by Krowi. Source: the review of 2026-12-23, asked for together with its fixes.
-Status: signed (agent, 2026-12-23)
+Status: done, signed (agent, 2026-12-23)
 
 ## What you want and why
 On Retail and Mists, a click on the clock in combat does nothing, and the first one in a session prints "Interface action failed because of an AddOn".

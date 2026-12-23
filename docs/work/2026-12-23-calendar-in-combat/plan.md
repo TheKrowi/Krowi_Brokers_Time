@@ -1,5 +1,5 @@
 # Plan: A click on the clock in combat says why the calendar does not open
-Brief: [brief.md](brief.md). Status: built, waiting for the in-game check
+Brief: [brief.md](brief.md). Status: done
 
 ## Files that change
 `Krowi_Brokers_Time.lua`, `CLAUDE.md`, `docs/sdlc-playbook.md` (new), `_Packaging/Changelog.md`
@@ -12,7 +12,7 @@ The fix leaves something out that should show or open: the unchanged cases in `r
 
 ## Proof
 - `& "E:\World of Warcraft Addon Development\Krowi_ClaudeKit\tools\lua51\lua.exe" docs\work\2026-12-23-calendar-in-combat\repro.lua`: every line PASS. On `main`: 1 of 5 fails.
-- In game: not run yet.
+- In game: Retail 12.1.7 (71586), 2026-12-23, on a Titan bar, on a training dummy: in combat (`InCombatLockdown()` true) a click showed "You can't do that while in combat", the calendar stayed closed and no `ADDON_ACTION_BLOCKED` fired; out of combat a click opened the calendar and the next one closed it. No Lua error in BugGrabber.
 
 ## Follow-ups
 None
