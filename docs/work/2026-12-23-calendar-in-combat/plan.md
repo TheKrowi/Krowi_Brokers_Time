@@ -21,3 +21,4 @@ None
 | Finding | Fixed in | Lesson |
 |---|---|---|
 | None from `/code-review` (medium, 2026-12-23) | - | none: nothing found |
+| Taint review: nothing new; the guard is Blizzard's own condition for refusing the call | - | none: one protected call fewer |
