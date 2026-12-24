@@ -1,8 +1,8 @@
-## Interface: 120000, 110207, 50503, 20505, 11508
+## Interface: 120107, 50504, 20506, 11509
 ## Title: Krowi's Brokers |cFF1D92C2[Time]|r
 ## X-Prefix: KrowiBTI
 ## X-Acronym: KBTI
-## Version: 4.0
+## Version: 4.1
 ## Author: Krowi-Frostmane EU
 ## SavedVariables: KrowiBTI_Options, KrowiBTI_SavedData
 ## LoadSavedVariablesFirst: 1
