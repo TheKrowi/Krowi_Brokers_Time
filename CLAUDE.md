@@ -33,7 +33,7 @@ Two hazards the baseline review (2026-10-17) found plausible on Retail 12.x but 
 
 ## Localization
 
-`Localization/enUS.lua`, `deDE.lua`, `ruRU.lua` and `Shared.lua`. The code is above the `AUTOGENTOKEN` marker (line 4 in `enUS.lua`, line 5 in the others, after `if not L then return end`) and the CurseForge export below it. Every release replaces everything below the marker with a fresh export, which writes `= true` where a translation equals its key (`deDE.lua:13`) and leaves untranslated keys out, so they fall back to English. New strings go below the marker in `enUS.lua`, and Krowi has to add them on the CurseForge localization page too (`Shared.lua:1` links it), or the next release drops them. `ruRU.lua` lacks `Left-Click`, `Shift + Left-Click`, `Toggle Calendar` and `Toggle Time Manager`; the open community PR #2 adds them below the marker, where the next release overwrites them unless they are on CurseForge as well. `Shared.lua` sets `addon.L` last.
+`Localization/enUS.lua`, `deDE.lua`, `ruRU.lua` and `Shared.lua`. The code is above the `AUTOGENTOKEN` marker (line 4 in `enUS.lua`, line 5 in the others, after `if not L then return end`) and the CurseForge export below it. An import from CurseForge writes `= true` where a translation equals its key (`deDE.lua:13`) and leaves untranslated keys out, so they fall back to English. New strings go below the marker in `enUS.lua`; the `krowi:localization` skill syncs them with CurseForge (`Shared.lua:1` links the page). `ruRU.lua` lacks `Left-Click`, `Shift + Left-Click`, `Toggle Calendar` and `Toggle Time Manager`; the open community PR #2 adds them below the marker, and once merged the next export sends them to CurseForge. `Shared.lua` sets `addon.L` last.
 
 ## Code style
 
@@ -46,7 +46,7 @@ Match the file you are editing:
 
 ## Testing in game
 
-`.vscode/settings.json` fsdeploys on every save (`deployWorkspaceOnSave`) to `_retail_`, `_classic_`, `_classic_era_`, `_ptr_` and `_classic_era_ptr_`. Its nodes exclude `.claude` and `docs`, so a save no longer copies a worktree's files into the AddOns folder, but it still redeploys the main checkout over a worktree deploy. Before an in-game check, run the kit's `Deploy.ps1 -WhatIf` and deploy, then `/reload` and `Read-GameErrors.ps1` (see `WowAddons.md`, Closing the loop with the game). The addon needs a broker display: Titan Panel is installed on every client, ElvUI on Classic, Era and the PTR. Hover for the tooltip, left-click for the calendar (Shift for the Time Manager; on Era and Anniversary always the Time Manager), right-click for the menu.
+fsdeploy is uninstalled (2026-10-21), so a save no longer deploys; `.vscode/settings.json` still holds its dead nodes. Before an in-game check, run the kit's `Deploy.ps1 -WhatIf` and deploy, then `/reload` and `Read-GameErrors.ps1` (see `WowAddons.md`, Closing the loop with the game). The addon needs a broker display: Titan Panel is installed on every client, ElvUI on Classic, Era and the PTR. Hover for the tooltip, left-click for the calendar (Shift for the Time Manager; on Era and Anniversary always the Time Manager), right-click for the menu.
 
 ## Git and release
 
